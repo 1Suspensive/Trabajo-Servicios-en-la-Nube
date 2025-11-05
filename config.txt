@@ -1,0 +1,26 @@
+#!/bin/bash
+sudo apt update
+git clone https://github.com/adatapoint/servicios-nube-proyecto-2025.git
+sudo apt install npm
+sudo iptables -t nat -A PREROUTING -p tcp --dport 80 -j REDIRECT --to-port 3000
+cd servicios-nube-proyecto-2025
+npm install
+npm run dev
+
+
+DB
+hostname:http://nexacloud-db.cdw7mne7kfbv.us-east-1.rds.amazonaws.com/
+db_name: NexaCloudDB
+Admin user: SoyAdminNexa
+password:SecureDbNexa2025
+
+LB:
+LBNexaCloud-770463119.us-east-1.elb.amazonaws.com
+
+
+
+DB_USER=SoyAdminNexa
+DB_PASSWORD=SecureDbNexa2025
+DB_HOST=dbnexacloud.cdw7mne7kfbv.us-east-1.rds.amazonaws.com
+DB_DATABASE=NexaCloudDB
+LOAD_BALANCER_URL="http://lbnexacloud-770463119.us-east-1.elb.amazonaws.com/"
